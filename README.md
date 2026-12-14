@@ -17,7 +17,7 @@ Ben's feedback on the homepage and About us. Dutch was written first; the Englis
 - **Tools strip**: Cursor is out; the line above the logos is a plain sentence.
 - **What the research says**: "oordeel" / "judgment" became "kritisch denken" / "critical thinking" in the heading and the closing line. The labels above the figures are gone.
 - **"Wat er verandert" / "What changes"** (the before-and-after card) is off the homepage for now; its last version is in commit `2cf58bc`. An empty `#change` span keeps old links working.
-- **About us**: the Grand Canyon example is gone, and "How we work" became six principles (hands-on, plain language, in charge of AI, we still do the work, not tied to one tool, responsible by design).
+- **About us**: the Grand Canyon example is gone, and "How we work" became six principles (hands-on, plain language, in charge of AI, we still do the work, not tied to one tool, responsible by design). The mission says "kritisch denken" / "critical thinking" where it said "oordeel" / "judgment".
 - **Menu and other pages**: the Making Sense of AI menu lists the three modules without parts or numbers. Module pages lost "Module 1 of 3 · Thinking with AI" and the middle crumb; their title line, first paragraph and points follow the homepage rows.
 - **`site.js`**: the picker (`program()`) and `PRICE_PROGRAM` are gone; `wireMail()` keeps "request more information" links on `CONTACT_EMAIL`. **`styles.css`**: the Round 22 block is the last one, and it lists the older rules that are now unused. Both are at `?v=25`.
 
@@ -86,7 +86,7 @@ Ben's feedback on the whole site, and three choices he made: the program name, S
 - The footer is the only closing call to action.
 - Never put a small label above a title (no kickers, no eyebrows). Text uses the width of the page, not a narrow column.
 - The one action is a conversation ("Plan een gesprek" / "Book a call"). The program has one button, "Vraag meer informatie aan" / "Request more information". No picker and no "add" buttons: what a client books is settled in the conversation.
-- Say "kritisch denken" / "critical thinking" for what the research band used to call "oordeel" / "judgment".
+- Say "kritisch denken" / "critical thinking" for what the research band and the mission used to call "oordeel" / "judgment".
 - Every figure on the site shows its source, year and sample, and links to the original. No figure from a seller of AI training, and no return in euros.
 - Every page exists in Dutch and English, with the same file name (Dutch at the root, English in `en/`): change both. Dutch copy uses "je". Dutch comes first: write the Dutch as Dutch, then make the English follow it.
 
