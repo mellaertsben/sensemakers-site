@@ -1819,3 +1819,107 @@ html[lang="nl"] .h-title{font-size:clamp(38px,5vw,66px);max-width:19ch}
   .ev-grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:560px){.ev-band .stat .num{font-size:44px}}
+
+/* =====================================================================
+   Round 22 (14 Dec 2026): activation first, and a calmer page.
+   No small label above a title, anywhere. Text uses the width of the page.
+   The program is one list of three modules: a pictogram each (no numbers) and a thin
+   line between them for the order. One button asks for information: no picker, no parts,
+   no follow-up session. About us: six principles.
+   Unused since this round (kept above, like earlier leftovers): the picker rules of Rounds 18 to 20
+   (.prog-starts, .chip, .mod-group, .mod-row, .mr-num, .mr-tag, .mr-toggle, .mr-act, .prog-sum, .ps-*),
+   .followup and .fu-points, .change-grid and .ba, .kicker, .f-k and .ev-k.
+   ===================================================================== */
+/* text uses the width of the page, not a narrow column */
+.lead,.sub,.section-head,.h-lede,.ev-head,.ev-close,.person-card p,.f-claim{max-width:none}
+.hero h1,.hero h1.h1-2,.prog-head .sub,.h-head .sub{max-width:none}
+html[lang] .h-title{max-width:none}
+.f-claim{text-wrap:balance}
+/* homepage hero: the headline, one line and one action */
+.h-hero{padding:96px 0 80px}
+.h-title{margin:0 0 24px}
+.h-lede{font-size:clamp(18px,1.75vw,21px);line-height:1.5}
+.h-ctas{margin-top:36px;gap:14px 22px}
+.btn-lg{padding:17px 28px;font-size:17px;border-radius:12px}
+.h-cta-note{font-size:15.5px;font-weight:500}
+/* on wide screens the second half of the hero line stays together, so the line breaks at the colon */
+@media (min-width:900px){.keep{display:inline-block}}
+.pains h2,.how h2,.also h2,.hfaq h2,.h-head h2,.prog-head h2,.section-head h2{margin-top:0}
+/* the header menu: the program, then its three modules */
+.menu-overview + .menu-link{margin-top:8px}
+/* the program: three modules in one list */
+.prog-head{display:block;margin-bottom:0}
+.prog-head .sub{margin-top:16px;font-size:18px}
+.h-line{display:block}
+.m-list{list-style:none;margin-top:38px;border-top:1px solid var(--hair)}
+.m-row{position:relative;display:grid;grid-template-columns:56px 168px minmax(0,1.12fr) minmax(0,1fr);gap:10px 28px;align-items:start;padding:34px 0;border-bottom:1px solid var(--hair)}
+.m-ico{grid-column:1;grid-row:1;position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:var(--sky-tint);color:var(--pine);display:flex;align-items:center;justify-content:center}
+.m-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* the order, quietly: a thin line from one pictogram down to the next, ending in a small arrowhead */
+.m-row:not(:last-child)::before{content:"";position:absolute;left:27px;top:98px;bottom:-25px;width:2px;border-radius:2px;background:#C9DFF2}
+.m-row:not(:last-child)::after{content:"";position:absolute;left:23.5px;bottom:-26px;width:9px;height:9px;border-right:2px solid #C9DFF2;border-bottom:2px solid #C9DFF2;transform:rotate(45deg)}
+.m-id{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding-top:11px}
+.m-id h3{font-size:26px;line-height:1.25}
+.m-id h3 a:hover{color:var(--sky-deep)}
+.m-id .mr-dur{font-size:14px;font-weight:500;color:var(--muted)}
+.m-id .mr-flag{margin-top:6px}
+.m-sell{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px}
+.m-sell .mr-what{font-size:16px;line-height:1.55}
+.m-row .mr-points{grid-column:4;grid-row:1 / span 2;padding-top:16px;gap:10px}
+.m-row .mr-more{grid-column:3;grid-row:2;justify-self:start;padding:2px 0 0}
+.m-row .mr-points li{font-size:15.5px}
+@media (max-width:1000px){
+  .m-row{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:8px 26px}
+  .m-id{grid-column:2 / -1;grid-row:1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .m-id .mr-flag{margin-top:0;align-self:center}
+  .m-sell{grid-column:2;grid-row:2;padding-top:6px}
+  .m-row .mr-points{grid-column:3;grid-row:2 / span 2;padding-top:10px}
+  .m-row .mr-more{grid-column:2;grid-row:3}
+}
+@media (max-width:700px){
+  .m-row{grid-template-columns:44px minmax(0,1fr);gap:6px 16px;padding:28px 0}
+  .m-ico{width:44px;height:44px}
+  .m-ico svg{width:21px;height:21px}
+  .m-id{grid-column:2;grid-row:1;padding-top:6px}
+  .m-id h3{font-size:23px}
+  .m-sell{grid-column:2;grid-row:2}
+  .m-row .mr-points{grid-column:2;grid-row:3;padding-top:8px}
+  .m-row .mr-more{grid-column:2;grid-row:4;padding-top:6px}
+  .m-row:not(:last-child)::before{left:21px;top:80px;bottom:-20px}
+  .m-row:not(:last-child)::after{left:17.5px;bottom:-21px}
+}
+/* one button under the list; what a client books is settled in the conversation */
+.prog-cta{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 36px;padding:32px 36px;border-radius:22px;background:var(--evergreen);color:#fff}
+.prog-cta>div{flex:1 1 420px}
+.prog-cta b{display:block;text-wrap:balance;font-size:clamp(20px,2.1vw,25px);line-height:1.25;font-weight:600;letter-spacing:-.015em}
+.prog-cta span{display:block;margin-top:6px;font-size:16.5px;color:rgba(255,255,255,.9)}
+.prog-cta .btn{flex:none}
+@media (max-width:640px){
+  .prog-cta{padding:26px 22px}
+  .prog-cta>div{flex-basis:100%}
+  .prog-cta .btn,.h-ctas .btn-lg{width:100%;justify-content:center}
+}
+/* the tools line is a sentence, not a small label */
+.tools-k{font-size:16.5px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink);margin-bottom:20px}
+/* research band: the figures open each column */
+.ev-band .stat{padding-top:24px}
+/* keynotes and the hackathon: the name is the title of the card */
+.also-card{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between}
+.also-card h3{margin:0 0 6px}
+/* About us: vision and mission say what they are in the sentence itself; six principles */
+.mv-k{font-weight:600}
+.mv-vision .mv-k{color:rgba(246,249,252,.62)}
+.mv-mission .mv-k{color:var(--canvas)}
+.principles .card h3{font-size:20px}
+.principles .card p{font-size:15.5px;line-height:1.55}
+@media (max-width:1000px) and (min-width:641px){.principles{grid-template-columns:repeat(2,1fr)}}
+/* module pages: the caption of the take-home card sits under the card; a tool edition shows the tool first, the level under it */
+.tfig{margin:0}
+.tfig figcaption{margin-top:22px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.tcard .tc-h:first-of-type{margin-top:0}
+#editions .other .d{display:block}
+#editions .other .d2{margin-top:8px;font-size:12.5px;font-weight:600;color:var(--lc)}
+/* hackathon: when a step happens sits under its title */
+.mod>div{display:flex;flex-direction:column}
+.mod .part{order:1;margin:6px 0 0}
+.mod p{order:2}

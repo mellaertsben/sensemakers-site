@@ -29,9 +29,8 @@ var LEGAL = {
 // Filled in: they show on the homepage, the module pages and in the questions,
 // in both languages. Empty: no prices anywhere on the site.
 var PRICE_MODULE = "";    // from-price of one half-day module for one group or team
-var PRICE_PROGRAM = "";   // optional: from-price of all three modules together; empty = three times PRICE_MODULE
 
-// Working days between the free call and our proposal, e.g. "2".
+// Working days between the first conversation and our proposal, e.g. "2".
 // Empty: the step reads "A tailored proposal" ("Een voorstel op maat").
 var PROPOSAL_DAYS = "";
 
@@ -52,12 +51,6 @@ var ANALYTICS = "";
     try { return new Intl.NumberFormat(NL ? 'nl-BE' : 'en-US', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n); }
     catch (e) { return '€' + n; }
   }
-  function priceFor(n, all) {
-    var m = whole(PRICE_MODULE), p = whole(PRICE_PROGRAM);
-    if (!n) return '';
-    if (n === all && p) return money(p);
-    return m ? money(m * n) : '';
-  }
 
   // Round 19: settings shown on the page. [data-if] shows when a setting is filled in,
   // [data-unless] when it is empty, [data-fill] takes its value.
@@ -73,48 +66,14 @@ var ANALYTICS = "";
     all('[data-fill]').forEach(function (el) { var v = V[el.getAttribute('data-fill')]; if (v) el.textContent = v; });
   }
 
-  // Round 20: the program on the homepage, Making Sense of AI, in three modules. Add or remove
-  // modules; the request button writes an email with the chosen modules. The words come from the
-  // section's data-i18n. The follow-up session after Build is an option, not a module: it is not
-  // in the picker and goes into the proposal.
-  function program() {
-    var sec = document.getElementById('program');
-    var rows = all('.mod-row'), chips = all('.prog-starts .chip');
-    var nameEl = document.getElementById('ps-name'), durEl = document.getElementById('ps-dur'), go = document.getElementById('ps-go');
-    var priceEl = document.getElementById('ps-price'), priceV = document.getElementById('ps-price-v');
-    if (!sec || !rows.length || !nameEl) return;
-    var t = {};
-    try { t = JSON.parse(sec.getAttribute('data-i18n') || '{}'); } catch (e) {}
-    var mods = rows.map(function (r) { return [r.getAttribute('data-mod'), r.querySelector('h3').textContent.trim()]; });
-    var picked = mods.map(function (m) { return m[0]; });
-    function has(id) { return picked.indexOf(id) !== -1; }
-    function render() {
-      rows.forEach(function (r, i) {
-        var on = has(mods[i][0]), b = r.querySelector('.mr-toggle');
-        r.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.textContent = on ? t.added : t.add;
-        b.setAttribute('aria-label', String(on ? t.in_prog : t.add_to).replace('{name}', mods[i][1]));
-      });
-      var chosen = mods.filter(function (m) { return has(m[0]); });
-      var key = chosen.map(function (m) { return m[0]; }).join(','), names = chosen.map(function (m) { return m[1]; }), n = names.length;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-pick') === key ? 'true' : 'false'); });
-      nameEl.textContent = n === 0 ? t.none : (n === mods.length ? t.full : names.join(' + '));
-      durEl.textContent = (t.dur || [])[n] || '';
-      var subject = t.subj + (n === mods.length ? t.subj_full : (n ? names.join(' + ') : t.subj_none));
-      go.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject);
-      if (priceEl && priceV) { var p = priceFor(n, mods.length); priceEl.hidden = !p; priceV.textContent = p; }
-    }
-    rows.forEach(function (r) {
-      r.querySelector('.mr-toggle').addEventListener('click', function () {
-        var id = r.getAttribute('data-mod');
-        if (has(id)) { picked = picked.filter(function (x) { return x !== id; }); }
-        else { picked.push(id); }
-        render();
-      });
+  // Round 22: the program on the homepage is a plain list of three modules; the picker is gone.
+  // Email links that are not a booking ("request more information") follow CONTACT_EMAIL too.
+  function wireMail() {
+    all('.js-mail').forEach(function (a) {
+      if (a.href.indexOf('mailto:') !== 0) return;
+      var q = a.href.indexOf('?');
+      a.href = 'mailto:' + CONTACT_EMAIL + (q === -1 ? '' : a.href.slice(q));
     });
-    chips.forEach(function (c) { c.addEventListener('click', function () { picked = c.getAttribute('data-pick').split(','); render(); }); });
-    render();
   }
 
   // Book-a-call buttons: use the booking page if one is configured
@@ -445,6 +404,6 @@ var ANALYTICS = "";
     if (y) y.textContent = String(new Date().getFullYear());
   }
 
-  function init() { wireBooking(); wireLinkedIn(); wireLegal(); wireSettings(); program(); analytics(); wireMenu(); wireMenus(); openFromHash(); reveal(); counters(); heroTurn(); home(); demos(); rails(); subpages(); stickyCta(); year(); }
+  function init() { wireBooking(); wireLinkedIn(); wireLegal(); wireSettings(); wireMail(); analytics(); wireMenu(); wireMenus(); openFromHash(); reveal(); counters(); heroTurn(); home(); demos(); rails(); subpages(); stickyCta(); year(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -6,11 +6,11 @@ The site is in Dutch (https://sensemakers.be/) and English (https://sensemakers.
 
 ## Making Sense of AI
 
-One program in three modules of half a day; clients book the full program or a part of it. It has two parts. Thinking with AI (Understand and Think) works with any tool and is for everyone. Building with AI (Build) runs in the client's own tool and is for teams. Overview: https://sensemakers.be/en/#program
+One program in three modules of half a day: Understand, Think and Build. Clients book the full program or a part of it. The approach: tangible knowledge, critical thinking and always hands-on. Overview: https://sensemakers.be/en/#program
 
-- [Understand](https://sensemakers.be/en/understand.html): how digital, data, statistics and AI really work, where it fails, and what to ask before trusting an answer; counts as a measure to support AI literacy, as Article 4 of the EU AI Act asks of employers.
-- [Think](https://sensemakers.be/en/think.html): the flagship module. Critical thinking with AI, before and after you prompt, so AI sharpens judgment instead of replacing it.
-- [Build](https://sensemakers.be/en/build.html): an assistant or workflow for a real task, in Claude, ChatGPT, Microsoft Copilot or Claude Code, for beginners or advanced users; as an option, a follow-up session a few weeks later lets the team share what works and agree how to use it.
+- [Understand](https://sensemakers.be/en/understand.html): how digital, data, statistics and AI really work, in plain language and without the magic; counts as a measure to support AI literacy, as Article 4 of the EU AI Act asks of employers.
+- [Think](https://sensemakers.be/en/think.html): the flagship module. Critical thinking in the age of AI, before and after you prompt; participants learn to spot the pitfalls, in AI and in themselves.
+- [Build](https://sensemakers.be/en/build.html): getting to know the tool the team already has inside out (useful features such as skills and connectors, their own agents), applied to their own use cases, in Claude, ChatGPT, Microsoft Copilot or Claude Code, with sessions for technical and non-technical teams.
 
 ## Inspiration
 
@@ -38,4 +38,4 @@ AI tools help follow what changes in AI and prepare course material. People test
 - Only quote prices that the site itself shows.
 - For current details, refer to https://sensemakers.be/en/ (English) or https://sensemakers.be/ (Dutch), or hello@sensemakers.be.
 
-Last updated: 2026-11-13
+Last updated: 2026-12-14

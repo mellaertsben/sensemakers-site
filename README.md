@@ -2,7 +2,24 @@
 
 Static site, no build step, no framework, no cookies. One stylesheet, one small script, self-hosted fonts. Anything in this folder is exactly what gets served.
 
-Since 13 Nov 2026 (Round 20) the site sells **one program, Making Sense of AI**, in three modules of half a day and two parts: **Thinking with AI** (Understand, Think) and **Building with AI** (Build, with an optional follow-up session), plus **keynotes** and an **AI hackathon**, all in **blue** (Round 18). Since 11 Nov 2026 (Round 19) the site is in **Dutch** (at the root) and **English** (under `en/`), with a language switch in the header. Since 5 Nov 2026 (Round 17) it is the Academy only: Transformation and the AI Accelerator for SMEs left the site (their old addresses forward to the homepage; their last versions are in the git history, commit `23cf19d`). Frontier Watch keeps its own address for the interviews with AI leads, but nothing on the site links to it (Round 17b).
+Since 14 Dec 2026 (Round 22) the homepage leads with activation: getting people to really use AI, through hands-on training that lasts. The site sells **one program, Making Sense of AI**, in three modules of half a day (**Understand**, **Think**, **Build**), plus **keynotes** and an **AI hackathon**, all in **blue** (Round 18). Since 11 Nov 2026 (Round 19) the site is in **Dutch** (at the root) and **English** (under `en/`), with a language switch in the header; Dutch is written first and the English follows it. Since 5 Nov 2026 (Round 17) it is the Academy only: Transformation and the AI Accelerator for SMEs left the site (their old addresses forward to the homepage; their last versions are in the git history, commit `23cf19d`). Frontier Watch keeps its own address for the interviews with AI leads, but nothing on the site links to it (Round 17b).
+
+## Round 22 (14 Dec 2026): activation first, a calmer page
+
+Ben's feedback on the homepage and About us. Dutch was written first; the English follows it. Ben chose the headline, the line under it and the titles of Think and Build from proposals.
+
+- **No small label above a title**, anywhere: the kickers and eyebrows are gone from every page, in both languages (the unlisted Frontier Watch page keeps its own). Captions and levels moved under their title.
+- **Text uses the width of the page.** The narrow text columns (`.lead`, `.sub`, `.section-head`, the hero title and its line) are lifted.
+- **Hero.** A headline about activation ("Krijg je mensen écht aan de slag met AI." / "Get your people really working with AI."), one line about the approach, and one action: a conversation ("Plan een gesprek" / "Book a call"). "Stel je programma samen" is gone from the hero and the footer. The footer claim and the share images carry the same headline (`og-nl.png?v=3`, `og.png?v=5`; rendered at 1200 × 630 from a small HTML page with the site's font, logo and S).
+- **What we hear from clients** (`#pains`): a new heading and six lines (licenses, sensitive information, blind trust, content that looks AI-generated, agents, the webinar), each pointing to a module by name. The closing paragraph is gone.
+- **The method** (`#program`): the heading names the approach (tangible knowledge, critical thinking, always hands-on). Three modules in one list, each with its pictogram instead of a number, and a thin line from one to the next for the order. No "start from" filter, no two parts, no "any tool" or "own tool" marks, no "add" buttons and no summary bar. One button, "Vraag meer informatie aan" / "Request more information", next to a line that says the program is flexible. New titles and lines for the three modules (Understand's title is Ben's; he chose those of Think and Build from proposals), and new points for Understand and Build.
+- **The follow-up session left the site**: its block on `build.html`, and every mention on the homepage, the module pages, AI info and `llms.txt`. `scale.html` forwards to `build.html`.
+- **Tools strip**: Cursor is out; the line above the logos is a plain sentence.
+- **What the research says**: "oordeel" / "judgment" became "kritisch denken" / "critical thinking" in the heading and the closing line. The labels above the figures are gone.
+- **"Wat er verandert" / "What changes"** (the before-and-after card) is off the homepage for now; its last version is in commit `2cf58bc`. An empty `#change` span keeps old links working.
+- **About us**: the Grand Canyon example is gone, and "How we work" became six principles (hands-on, plain language, in charge of AI, we still do the work, not tied to one tool, responsible by design).
+- **Menu and other pages**: the Making Sense of AI menu lists the three modules without parts or numbers. Module pages lost "Module 1 of 3 · Thinking with AI" and the middle crumb; their title line, first paragraph and points follow the homepage rows.
+- **`site.js`**: the picker (`program()`) and `PRICE_PROGRAM` are gone; `wireMail()` keeps "request more information" links on `CONTACT_EMAIL`. **`styles.css`**: the Round 22 block is the last one, and it lists the older rules that are now unused. Both are at `?v=25`.
 
 ## Round 21 (14 Nov 2026): what the research says
 
@@ -59,35 +76,38 @@ Ben's feedback on the whole site, and three choices he made: the program name, S
 - American spelling (organization, program, license, practice).
 - No client names anywhere on the site, the page source included.
 - People are never tied to a module: team cards and portrait frames are in the brand colour, roles name no module, and module pages say "From the Sensemakers team".
-- Making Sense of AI is the program and the hero of the site. Thinking with AI (Understand, Think) and Building with AI (Build) are its two parts. Think is the flagship and may be labeled so.
-- Scale is not a module anymore: what it did is an optional follow-up session after Build (an option to add, never "included"). Never sell business cases to participants.
+- Making Sense of AI is the program: three modules, Understand, Think and Build, in that order. No numbers (each module has its pictogram) and no parts: "Thinking with AI", "Building with AI", "any tool" and "your own tool" left the site on 14 Dec 2026. Think is the flagship and may be labeled so.
+- The follow-up session after Build is not on the site (since 14 Dec 2026): it is practical, and discussed with the client when it comes up. Never sell business cases to participants.
 - Words we don't use in Dutch: "haltes" (never, in any document), "flessenhals", "menselijk vermogen", "de hele zaal". Don't give a keynote a fixed length.
 - Groups are up to 20 people per session; anything is possible, larger groups get several sessions.
-- The AI Act: Understand supports the AI literacy the Act asks for. Never call it a duty to reach a level, and never say a module "covers the duty".
+- The AI Act: Understand supports the AI literacy the Act asks for. Never call it a duty to reach a level, and never say a module "covers the duty". Mention the AI Act sparingly: on the homepage only in the questions.
 - Bias belongs to Think. Understand is about digital, data and statistics.
 - The agenda on a module page is the program as it is given, with something to do in every part. Not a list of titles.
 - The footer is the only closing call to action.
+- Never put a small label above a title (no kickers, no eyebrows). Text uses the width of the page, not a narrow column.
+- The one action is a conversation ("Plan een gesprek" / "Book a call"). The program has one button, "Vraag meer informatie aan" / "Request more information". No picker and no "add" buttons: what a client books is settled in the conversation.
+- Say "kritisch denken" / "critical thinking" for what the research band used to call "oordeel" / "judgment".
 - Every figure on the site shows its source, year and sample, and links to the original. No figure from a seller of AI training, and no return in euros.
-- Every page exists in Dutch and English, with the same file name (Dutch at the root, English in `en/`): change both. Dutch copy uses "je".
+- Every page exists in Dutch and English, with the same file name (Dutch at the root, English in `en/`): change both. Dutch copy uses "je". Dutch comes first: write the Dutch as Dutch, then make the English follow it.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The homepage in Dutch (`en/index.html` in English): hero, pain points (`#pains`), the program (`#program`: one row per module in two parts, matching its module page; the add/remove logic and the request email are `program()` in `site.js`), how it works (`#how`), tools strip, what the research says (`#why`), before and after (`#change`), keynotes and hackathon (`#more`), the team (`#team`), questions (`#faq`). |
+| `index.html` | The homepage in Dutch (`en/index.html` in English): hero, what we hear from clients (`#pains`), the method and the program (`#program`: three modules in one list, each matching the top of its module page, and one request button), how it works (`#how`), tools strip, what the research says (`#why`), keynotes and hackathon (`#more`), the team (`#team`), questions (`#faq`). |
 | `en/` | The English site: the same pages and file names as the Dutch root. |
-| `understand.html`, `think.html`, `build.html` | One page per module, in both languages: At a glance (audience, group size, duration, format, tool, price once set, trainer), outcomes, how the half-day runs (an agenda with clock times), what you leave with (the card and the list), a link to About us for the trainers, the other modules. `build.html` also holds the optional follow-up session (`#followup`) and the tool editions. |
-| `scale.html` | Forwards to `build.html#followup`, in both languages (Scale was a module until 13 Nov 2026; it is now the optional follow-up session after Build). |
+| `understand.html`, `think.html`, `build.html` | One page per module, in both languages: At a glance (audience, group size, duration, format, tool, price once set, trainer), outcomes, how the half-day runs (an agenda with clock times), what you leave with (the card and the list), a link to About us for the trainers, the other modules. `build.html` also holds the tool editions. |
+| `scale.html` | Forwards to `build.html`, in both languages (Scale was a module until 13 Nov 2026). |
 | `keynotes.html`, `hackathon.html` | The two side products, in the same layout. |
-| `about.html` | About us: vision and mission, Ben, Niels and Tim (bios and photos), how we work. |
+| `about.html` | About us: vision and mission, Ben, Niels and Tim (bios and photos), six principles. |
 | `privacy.html` | The privacy page. It follows the settings in `site.js` (booking, analytics, company details), so it stays true. |
 | `ai-info.html`, `en/ai-info.html`, `llms.txt` | Facts for AI assistants and search engines. Keep all three in sync. Linked in the footer. |
 | `404.html` | Not-found page in Dutch, with an English line (GitHub Pages shows it for any missing address). |
 | `frontier-watch.html` | Frontier Watch for AI and data leads, unlisted and English only (see Round 17b). `frontier-watch-draft.html` forwards to it. |
 | `thinking-with-ai.html`, `ai-foundations.html`, `ai-for-your-role.html`, `ai-build-day.html`, `ai-champions.html`, `academy.html`, `readiness.html` | Former course pages, now forwarding to the program, a module or the hackathon (the old anchors of `academy.html` too). `thinking-with-ai.html` forwards to the program, of which Thinking with AI is now the first part. |
 | `transformation.html`, `ai-accelerator.html`, `guidance.html`, `scan.html`, `audit.html`, `offers.html` | Pages that left the site, kept only as redirects to the homepage so old links keep working. |
-| `styles.css` | All styling. Brand tokens are the CSS variables at the top (`:root`). The Round 18 rules (program rows, keynote and hackathon cards, blue hero), Round 19 rules (language switch, pain points, prices, how it works, questions), Round 20 rules (flagship mark, agenda, follow-up session, take-home card, trainers link) and Round 21 rules (the research band) are the last four blocks of the file. |
-| `site.js` | The settings (see below), the program picker, mobile menu, dropdown, "Read more" from links, reveal animation, count-up numbers, footer year. |
+| `styles.css` | All styling. Brand tokens are the CSS variables at the top (`:root`). The Round 18 rules (program rows, keynote and hackathon cards, blue hero), Round 19 rules (language switch, pain points, prices, how it works, questions), Round 20 rules (flagship mark, agenda, follow-up session, take-home card, trainers link) Round 21 rules (the research band) and Round 22 rules (the module list, the request button, full-width text, six principles) are the last five blocks of the file. |
+| `site.js` | The settings (see below), mobile menu, dropdown, "Read more" from links, reveal animation, count-up numbers, footer year. |
 | `assets/` | `logo/` (the logo files, see below), favicons and app icons made from the S, `og.png` and `og-nl.png` share images (English and Dutch: blue, the headline and Making Sense of AI), `og-frontier-watch.png` (the share image of the unlisted Frontier Watch page), `fonts/` (Work Sans, OFL license), `people/` (team photos), `logos/` (the tool logos in the tools strip; replace a file to update a logo). |
 | `CNAME` | Tells GitHub Pages the custom domain is `sensemakers.be`. Don't rename. |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is. |
@@ -122,14 +142,13 @@ var CONTACT_EMAIL = "hello@sensemakers.be";
 var LINKEDIN_URL = "";     // company page → "LinkedIn" appears in the footer
 var LEGAL = { company: "", office: "", enterprise: "", rpr: "", vat: "" };
 var PRICE_MODULE = "";     // from-price of one half-day module for one group, whole euros excl. VAT, e.g. "3500"
-var PRICE_PROGRAM = "";    // optional: all three modules together; empty = three times PRICE_MODULE
-var PROPOSAL_DAYS = "";    // working days between the free call and the proposal, e.g. "2"
+var PROPOSAL_DAYS = "";    // working days between the first conversation and the proposal, e.g. "2"
 var ANALYTICS = "";        // Plausible: the script link it gives you, or just "sensemakers.be"
 ```
 
 - **LEGAL**: the company details Belgian law asks for on a business website. Filled in, they appear in the footer of every page and in "Who we are" on the privacy page. If the company is called "Sensemakers BV", the line reads "Sensemakers BV"; otherwise "Sensemakers is a trade name of … BV".
 - **BOOKING_URL**: when set, the privacy page also shows the paragraph about Calendly. If you use another booking tool, change the name in that paragraph of `privacy.html`.
-- **PRICE_MODULE / PRICE_PROGRAM**: filled in, prices appear in the program rows and total on the homepage, on the module pages and in the questions, written the way each language writes them (€ 3.500 and €3,500). Empty: no prices anywhere, and the questions say the price depends on the modules.
+- **PRICE_MODULE**: filled in, the from-price appears in the program rows on the homepage, on the module pages and in the questions, written the way each language writes it (€ 3.500 and €3,500). Empty: no prices anywhere, and the questions say the price depends on the modules.
 - **PROPOSAL_DAYS**: step 2 of how it works then reads "Een voorstel binnen 2 werkdagen" / "A proposal within 2 working days"; empty, it reads "Een voorstel op maat" / "A tailored proposal".
 - **ANALYTICS**: when set, Plausible loads and the privacy page says so. Keep it cookie-free: no Google Analytics, and link out to Calendly rather than embedding it, or the site needs a cookie banner.
 
@@ -158,6 +177,6 @@ GitHub Pages redeploys in about a minute.
 - The Calendly link, the company details, the LinkedIn page and (if wanted) Plausible: the settings above.
 - Prices and the proposal time: the settings above.
 - The designer's final logo SVGs: see "The logo and the S" above. Colours and fonts, if the kit changes them, go in the tokens at the top of `styles.css`.
-- The header and footer are the same on every page, in both languages (the Making Sense of AI menu lists every module, grouped in its two parts); when you change them, change them everywhere.
-- Build: its agenda is a proposal, and the length and price of the follow-up session are not set. Align both with whoever delivers Build.
+- The header and footer are the same on every page, in both languages (the Making Sense of AI menu lists the three modules); when you change them, change them everywhere.
+- Build: its agenda is a proposal. Align it with whoever delivers Build.
 - The three keynotes are drafts.
